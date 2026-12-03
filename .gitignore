@@ -1,0 +1,26 @@
+# Deployment/debug scripts (not needed in production)
+deploy-*.php
+fix-*.php
+migrate-*.php
+update-images.php
+check-*.php
+cleanup.php
+
+# Config with database credentials (set directly on server)
+config.php
+
+# Uploaded files (managed on server)
+uploads/
+
+# WebP cache
+uploads/webp-cache/
+
+# OS / editor files
+.DS_Store
+*.swp
+*.swo
+Thumbs.db
+
+# PHP error logs
+*.log
+error_log
