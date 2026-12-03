@@ -1,0 +1,19 @@
+RewriteEngine On
+RewriteBase /
+
+# Redirect to index.php if not a real file or directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?page=$1 [QSA,L]
+
+# Security - block access to sensitive files
+<FilesMatch "^(config\.php|install\.php)$">
+    # Allow direct access to install.php during setup
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# PHP settings
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
